@@ -1,0 +1,282 @@
+{
+  "ontology": "Structural Engineering Ontology",
+  "version": "0.1",
+  "status": "draft",
+  "namespace": "struct:",
+  "conventions": {
+    "units": "SI (m, m2, m4, N, N·m, N·m/rad, Pa)",
+    "naming": "Classes PascalCase, properties camelCase"
+  },
+  "classes": {
+    "StructuralThing": {
+      "subclasses": ["PhysicalElement", "StructuralConnection", "ConnectionComponent", "CrossSection", "Material", "DesignCode", "AnalysisModel"]
+    },
+    "PhysicalElement": {
+      "subclasses": ["LinearMember", "SurfaceElement"]
+    },
+    "LinearMember": {
+      "subclasses": ["Beam", "Column", "Brace", "TrussMember"]
+    },
+    "Beam": {
+      "properties": {
+        "hasStartNode": {"range": "AnalysisNode", "cardinality": "1"},
+        "hasEndNode": {"range": "AnalysisNode", "cardinality": "1"},
+        "hasSection": {"range": "CrossSection", "cardinality": "1"},
+        "hasMaterial": {"range": "Material", "cardinality": "1"},
+        "length": {"type": "float", "unit": "m", "derived": true},
+        "betaAngle": {"type": "float", "unit": "deg"},
+        "structuralRole": {"type": "enum", "values": ["Primary", "Secondary", "Spandrel", "Cantilever"]},
+        "unbracedLengthTop": {"type": "float", "unit": "m"},
+        "unbracedLengthBottom": {"type": "float", "unit": "m"},
+        "lateralRestraintSpacing": {"type": "float", "unit": "m"},
+        "designRatio": {"type": "float", "unit": "-"}
+      }
+    },
+    "Column": {
+      "properties": {
+        "hasStartNode": {"range": "AnalysisNode", "cardinality": "1"},
+        "hasEndNode": {"range": "AnalysisNode", "cardinality": "1"},
+        "hasSection": {"range": "CrossSection", "cardinality": "1"},
+        "hasMaterial": {"range": "Material", "cardinality": "1"},
+        "startConnection": {"range": "StructuralConnection", "cardinality": "0..1", "note": "Connection at the start end (bottom of column), e.g., ColumnBaseConnection or ColumnSpliceConnection"},
+        "endConnection": {"range": "StructuralConnection", "cardinality": "0..1", "note": "Connection at the end end (top of column), e.g., ColumnSpliceConnection or BeamToColumnConnection"},
+        "storeyHeight": {"type": "float", "unit": "m"},
+        "effectiveLengthFactorMajor": {"type": "float", "unit": "-"},
+        "effectiveLengthFactorMinor": {"type": "float", "unit": "-"},
+        "unbracedLengthMajor": {"type": "float", "unit": "m"},
+        "unbracedLengthMinor": {"type": "float", "unit": "m"},
+        "swayCondition": {"type": "enum", "values": ["Braced", "Unbraced"]},
+        "isSpliced": {"type": "boolean"},
+        "inclination": {"type": "float", "unit": "deg"},
+        "designRatio": {"type": "float", "unit": "-"}
+      }
+    },
+    "Brace": {
+      "properties": {
+        "endCondition": {"type": "enum", "values": ["Pinned", "Fixed"]},
+        "slendernessRatio": {"type": "float", "unit": "-"},
+        "isTensionOnly": {"type": "boolean"},
+        "hasSection": {"range": "CrossSection"},
+        "hasMaterial": {"range": "Material"}
+      }
+    },
+    "TrussMember": {
+      "properties": {
+        "memberRole": {"type": "enum", "values": ["Chord", "Web", "Diagonal", "Vertical"]},
+        "hasSection": {"range": "CrossSection"},
+        "hasMaterial": {"range": "Material"},
+        "isIdealizedPinned": {"type": "boolean", "default": true}
+      }
+    },
+    "StructuralConnection": {
+      "subclasses": ["BeamToColumnConnection", "BeamToBeamConnection", "ColumnSpliceConnection", "ColumnBaseConnection", "BraceConnection", "BoltedConnection", "WeldedConnection"],
+      "properties": {
+        "connects": {"range": "PhysicalElement", "cardinality": "2..n"},
+        "connectionType": {"type": "enum"},
+        "rigidityClass": {"type": "enum", "values": ["Pinned", "SemiRigid", "Rigid"]},
+        "momentCapacity": {"type": "float", "unit": "N·m", "symbol": "Mj,Rd"},
+        "shearCapacity": {"type": "float", "unit": "N", "symbol": "Vj,Rd"},
+        "initialStiffness": {"type": "float", "unit": "N·m/rad", "symbol": "Sj,ini"},
+        "rotationCapacity": {"type": "float", "unit": "rad", "symbol": "φCd"},
+        "eccentricity": {"type": "float", "unit": "m"},
+        "governingLimitState": {"type": "enum"},
+        "designCode": {"range": "DesignCode"},
+        "hasComponent": {"range": "ConnectionComponent", "cardinality": "0..n"},
+        "idealizedAs": {"range": ["AnalysisRelease", "SpringElement", "RigidOffset"], "cardinality": "1..n"}
+      },
+      "subclassDetails": {
+        "BeamToColumnConnection": {"subclasses": ["ShearTabConnection", "EndPlateConnection", "FlangeAngleConnection"]}
+      }
+    },
+    "BoltedConnection": {
+      "note": "Fastening-method class. A connection can be bolted and also be a BeamToColumnConnection, ColumnSplice, etc.",
+      "properties": {
+        "hasBoltGroup": {"range": "BoltGroup", "cardinality": "1..n"},
+        "isSlipResistant": {"type": "boolean", "note": "True for preloaded friction-type connections"},
+        "slipFactor": {"type": "float", "unit": "-", "symbol": "μ"}
+      }
+    },
+    "WeldedConnection": {
+      "note": "Fastening-method class. A connection can be welded and also be a BeamToColumnConnection, ColumnSplice, etc.",
+      "properties": {
+        "hasWeldGroup": {"range": "WeldGroup", "cardinality": "1..n"},
+        "totalWeldLength": {"type": "float", "unit": "m", "derived": true, "note": "Sum of totalLength over hasWeldGroup"},
+        "isFullStrength": {"type": "boolean", "note": "Weld capacity at least the member capacity"}
+      }
+    },
+    "ConnectionComponent": {
+      "subclasses": ["BoltGroup", "Bolt", "WeldGroup", "Weld", "ConnectionPlate", "Stiffener", "Angle", "AnchorRod"]
+    },
+    "BoltGroup": {
+      "properties": {
+        "boltGrade": {"type": "string"},
+        "boltDiameter": {"type": "float", "unit": "mm"},
+        "numberOfBolts": {"type": "integer"},
+        "pattern": {"type": "enum"},
+        "isPreloaded": {"type": "boolean"},
+        "shearPlanes": {"type": "integer"}
+      }
+    },
+    "Bolt": {
+      "properties": {
+        "boltGrade": {"type": "string"},
+        "boltDiameter": {"type": "float", "unit": "mm"},
+        "shearCapacity": {"type": "float", "unit": "N", "symbol": "Fv,Rd", "note": "Per shear plane"},
+        "tensionCapacity": {"type": "float", "unit": "N", "symbol": "Ft,Rd"},
+        "bearingCapacity": {"type": "float", "unit": "N", "symbol": "Fb,Rd"}
+      }
+    },
+    "WeldGroup": {
+      "properties": {
+        "weldType": {"type": "enum", "values": ["Fillet", "Butt"]},
+        "throatSize": {"type": "float", "unit": "mm"},
+        "totalLength": {"type": "float", "unit": "m"},
+        "weldProcess": {"type": "string"}
+      }
+    },
+    "CrossSection": {
+      "subclasses": ["IShapeSection", "HollowSection", "ChannelSection", "RectangularSection", "CircularSection", "ConcreteSection"],
+      "properties": {
+        "area": {"type": "float", "unit": "m2"},
+        "Iy": {"type": "float", "unit": "m4"},
+        "Iz": {"type": "float", "unit": "m4"},
+        "J": {"type": "float", "unit": "m4"},
+        "Wel_y": {"type": "float", "unit": "m3"},
+        "Wpl_y": {"type": "float", "unit": "m3"},
+        "shearAreaY": {"type": "float", "unit": "m2"},
+        "depth": {"type": "float", "unit": "m"},
+        "width": {"type": "float", "unit": "m"},
+        "profileName": {"type": "string"}
+      }
+    },
+    "Material": {
+      "subclasses": ["SteelMaterial", "ConcreteMaterial", "TimberMaterial"],
+      "properties": {
+        "E": {"type": "float", "unit": "Pa"},
+        "G": {"type": "float", "unit": "Pa"},
+        "fy": {"type": "float", "unit": "Pa"},
+        "fu": {"type": "float", "unit": "Pa"},
+        "density": {"type": "float", "unit": "kg/m3"},
+        "poissonRatio": {"type": "float", "unit": "-"},
+        "thermalExpansion": {"type": "float", "unit": "1/K"},
+        "grade": {"type": "string"}
+      }
+    },
+    "DesignCode": {
+      "examples": ["EN 1993-1-1", "AISC 360", "ACI 318"]
+    },
+    "AnalysisModel": {
+      "properties": {
+        "analysisType": {"type": "enum", "values": ["LinearStatic", "FirstOrder", "SecondOrderPDelta", "Buckling", "Modal", "NonlinearMaterial"]},
+        "dimension": {"type": "enum", "values": ["2D", "3D"]},
+        "unitSystem": {"type": "string"},
+        "coordinateSystem": {"type": "string"},
+        "sourceSoftware": {"type": "string"},
+        "version": {"type": "string"}
+      },
+      "subclasses": ["AnalysisNode", "AnalysisElement", "AnalysisSupport", "AnalysisRelease", "RigidOffset", "AnalysisCase"]
+    },
+    "AnalysisNode": {
+      "properties": {
+        "x": {"type": "float", "unit": "m"},
+        "y": {"type": "float", "unit": "m"},
+        "z": {"type": "float", "unit": "m"},
+        "dofRestraint": {"type": "array", "items": "boolean", "length": 6},
+        "hasSupport": {"range": "AnalysisSupport", "cardinality": "0..1"},
+        "mapsToConnection": {"range": "StructuralConnection", "cardinality": "0..1"},
+        "representsJoint": {"cardinality": "0..1"},
+        "belongsTo": {"range": "AnalysisModel", "cardinality": "1"}
+      }
+    },
+    "AnalysisElement": {
+      "subclasses": ["FrameElement", "TrussElement", "SpringElement"]
+    },
+    "FrameElement": {
+      "properties": {
+        "hasStartNode": {"range": "AnalysisNode", "cardinality": "1"},
+        "hasEndNode": {"range": "AnalysisNode", "cardinality": "1"},
+        "hasSection": {"range": "CrossSection"},
+        "hasMaterial": {"range": "Material"},
+        "localAxisRotation": {"type": "float", "unit": "deg"},
+        "releaseStart": {"type": "array", "items": "boolean", "length": 6},
+        "releaseEnd": {"type": "array", "items": "boolean", "length": 6},
+        "offsetStart": {"type": "vector", "unit": "m"},
+        "offsetEnd": {"type": "vector", "unit": "m"},
+        "stiffnessModifier": {"type": "float", "unit": "-"},
+        "representedBy": {"inverseOf": "representedBy", "cardinality": "1..n"}
+      }
+    },
+    "TrussElement": {
+      "inherits": "FrameElement",
+      "note": "Axial DOF only"
+    },
+    "SpringElement": {
+      "properties": {
+        "kTranslational": {"type": "float", "unit": "N/m"},
+        "kRotational": {"type": "float", "unit": "N·m/rad"},
+        "direction": {"type": "string"},
+        "idealizes": {"range": "StructuralConnection"}
+      }
+    },
+    "AnalysisSupport": {
+      "properties": {
+        "supportType": {"type": "enum", "values": ["Fixed", "Pinned", "Roller", "Spring", "Free"]},
+        "restraint": {"type": "array", "items": "boolean", "length": 6},
+        "springStiffness": {"type": "float"},
+        "prescribedSettlement": {"type": "float", "unit": "m"}
+      }
+    },
+    "AnalysisRelease": {
+      "properties": {
+        "releasedDOF": {"type": "array", "items": "enum"},
+        "appliedAt": {"type": "enum", "values": ["start", "end"]}
+      }
+    },
+    "RigidOffset": {
+      "properties": {
+        "offsetVector": {"type": "vector", "unit": "m"},
+        "appliedAt": {"type": "enum", "values": ["start", "end"]}
+      }
+    },
+    "AnalysisCase": {
+      "subclasses": ["LoadCase", "LoadCombination"]
+    }
+  },
+  "objectProperties": {
+    "representedBy": {"domain": "PhysicalElement", "range": "AnalysisElement", "cardinality": "1..n"},
+    "idealizedAs": {"domain": "StructuralConnection", "range": ["AnalysisRelease", "SpringElement", "RigidOffset"], "cardinality": "1..n"},
+    "connects": {"domain": "StructuralConnection", "range": "PhysicalElement", "cardinality": "2..n"},
+    "hasComponent": {"domain": "StructuralConnection", "range": "ConnectionComponent", "cardinality": "0..n"},
+    "hasBoltGroup": {"domain": "BoltedConnection", "range": "BoltGroup", "cardinality": "1..n"},
+    "hasWeldGroup": {"domain": "WeldedConnection", "range": "WeldGroup", "cardinality": "1..n"},
+    "startConnection": {"domain": "Column", "range": "StructuralConnection", "cardinality": "0..1"},
+    "endConnection": {"domain": "Column", "range": "StructuralConnection", "cardinality": "0..1"},
+    "hasStartNode": {"domain": ["LinearMember", "FrameElement"], "range": "AnalysisNode", "cardinality": "1"},
+    "hasEndNode": {"domain": ["LinearMember", "FrameElement"], "range": "AnalysisNode", "cardinality": "1"},
+    "hasSection": {"domain": ["LinearMember", "FrameElement"], "range": "CrossSection", "cardinality": "1"},
+    "hasMaterial": {"domain": ["LinearMember", "FrameElement"], "range": "Material", "cardinality": "1"},
+    "hasSupport": {"domain": "AnalysisNode", "range": "AnalysisSupport", "cardinality": "0..1"},
+    "belongsTo": {"domain": ["AnalysisNode", "AnalysisElement"], "range": "AnalysisModel", "cardinality": "1"},
+    "checkedAgainst": {"domain": ["PhysicalElement", "StructuralConnection"], "range": "DesignCode", "cardinality": "0..n"}
+  },
+  "constraints": [
+    {"id": "C1", "rule": "Each Beam and Column is represented by analysis elements whose start and end nodes match its hasStartNode and hasEndNode."},
+    {"id": "C2", "rule": "Start and end nodes are distinct, and length > 0."},
+    {"id": "C3", "rule": "A Column's inclination is within a configurable tolerance of vertical (default 5 deg)."},
+    {"id": "C4", "rule": "rigidityClass = Pinned implies a moment AnalysisRelease about the bending axis, or initialStiffness <= pinned limit."},
+    {"id": "C5", "rule": "rigidityClass = Rigid implies no moment release at connected ends, and initialStiffness >= rigid limit."},
+    {"id": "C6", "rule": "rigidityClass = SemiRigid implies a SpringElement with kRotational equal to initialStiffness."},
+    {"id": "C7", "rule": "Every analysis element representing a Beam or Column has hasSection and hasMaterial."},
+    {"id": "C8", "rule": "Every LinearMember in design scope has at least one representedBy link."},
+    {"id": "C9", "rule": "All quantities within one AnalysisModel share one unit system."},
+    {"id": "C10", "rule": "dofRestraint has 3 DOF per node for 2D models and 6 DOF per node for 3D models."},
+    {"id": "C11", "rule": "If a Column has a startConnection or endConnection, that StructuralConnection must list the column in its connects, and it must be the connection mapped to the corresponding end node (hasStartNode for startConnection, hasEndNode for endConnection) via mapsToConnection."},
+    {"id": "C12", "rule": "A BoltedConnection has at least one hasBoltGroup, and isSlipResistant = true requires isPreloaded = true on each of its BoltGroups."},
+    {"id": "C13", "rule": "A WeldedConnection has at least one hasWeldGroup, and totalWeldLength equals the sum of totalLength over its hasWeldGroup."}
+  ],
+  "notes": [
+    "C4-C6 limits come from the design code (e.g., EN 1993-1-8 section 5.2.2.5) and should be stored in DesignCode, not hard-coded. Verify against the edition in use.",
+    "IFC 4 alignment is a draft and needs checking against the schema.",
+    "BoltedConnection and WeldedConnection classify the fastening method. They are not location types, so a connection can be both a BeamToColumnConnection and a BoltedConnection; multiple classification is intended."
+  ]
+}

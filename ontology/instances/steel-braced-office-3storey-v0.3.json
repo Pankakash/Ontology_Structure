@@ -1,0 +1,334 @@
+{
+  "instance": "steel-braced-office-3storey",
+  "schemaVersion": "v0.3-draft (extends v0.1 classes, v0.2 workflow and compliance, NZ profile)",
+  "status": "template",
+  "notForDesignUse": true,
+  "conventions": {
+    "nullMeaning": "null = not yet supplied. Nothing in this file is a design value.",
+    "verifyFlag": "VERIFY = edition or clause to confirm against Standards NZ or MBIE before use.",
+    "units": "SI (m, m2, m4, N, N·m, N·m/rad, Pa)",
+    "namingRule": "Members named by grid and level: COL-<grid><bay>-S<storey>, BM-PRI-<from>-<to>-<level>, BR-<from>-<to>-S<storey>, CN-<grid>-<level>."
+  },
+  "newClasses": {
+    "Level": {"properties": {"name": "string", "levelType": "Ground | Floor | Roof", "elevation": "m", "grossArea": "m2", "imposedLoadCategory": "AS/NZS 1170.1 category"}},
+    "Grid": {"properties": {"gridLine": "string", "axis": "X | Y", "position": "m"}},
+    "StructuralSystem": {"properties": {"material": "Steel | Concrete", "lateralSystem": "BracedFrame | MomentFrame", "bracingType": "Concentric | Eccentric", "storeyCount": "integer", "gridSpacingX": "m", "gridSpacingY": "m"}}
+  },
+  "designBrief": {
+    "id": "BRIEF-001",
+    "clientName": null,
+    "purpose": "Office building",
+    "occupancyUse": "Office",
+    "designLife": null,
+    "site": null,
+    "riskCategory": null,
+    "importanceLevel": null,
+    "annualProbabilityOfExceedance": null,
+    "budgetLimit": null,
+    "issuedBy": null,
+    "issueDate": null,
+    "governedBy": ["B1/VM1 (second edition)", "B1/AS1 (second edition, if applicable)", "AS/NZS 1170.0", "AS/NZS 1170.1", "AS/NZS 1170.2 (VERIFY edition)", "AS/NZS 1170.3", "NZS 1170.5", "NZS 3404 (VERIFY edition)", "SNZ TS 3404:2018"],
+    "requirements": [
+      {"id": "REQ-001", "requirementType": "Performance", "description": "Structure resists ULS actions (NZ Building Code B1)", "limitValue": null, "unit": null, "verifiedBy": []},
+      {"id": "REQ-002", "requirementType": "Performance", "description": "Serviceability: floor deflection under SLS combination", "limitValue": null, "unit": "m", "verifiedBy": []},
+      {"id": "REQ-003", "requirementType": "Performance", "description": "Serviceability: interstorey drift", "limitValue": null, "unit": "-", "verifiedBy": []},
+      {"id": "REQ-004", "requirementType": "Performance", "description": "Durability of structural steel (NZ Building Code B2, SNZ TS 3404:2018)", "limitValue": null, "unit": null, "verifiedBy": []}
+    ]
+  },
+  "jurisdiction": {
+    "id": "JUR-NZ",
+    "name": "New Zealand",
+    "authorityHavingJurisdiction": "Building consent authority (name null)",
+    "adoptsCode": ["B1/VM1", "AS/NZS 1170 suite", "NZS 3404", "SNZ TS 3404:2018"]
+  },
+  "building": {
+    "id": "BLD-001",
+    "name": "3-storey steel braced office",
+    "jurisdiction": "JUR-NZ",
+    "occupancyClass": "Office",
+    "heightM": null,
+    "storeyCount": 3,
+    "seismicInputs": {"hazardFactorZ": null, "siteSubsoilClass": null, "structuralPerformanceFactor": null, "ductility": null, "note": "NZS 1170.5 parameter names to be taken from the edition in use (VERIFY)"},
+    "designWorkingLife": null,
+    "classifiedBy": null
+  },
+  "levels": [
+    {"id": "L1", "name": "Ground floor", "levelType": "Ground", "elevation": null, "grossArea": null, "imposedLoadCategory": null},
+    {"id": "L2", "name": "Level 2", "levelType": "Floor", "elevation": null, "grossArea": null, "imposedLoadCategory": null},
+    {"id": "L3", "name": "Level 3", "levelType": "Floor", "elevation": null, "grossArea": null, "imposedLoadCategory": null},
+    {"id": "ROOF", "name": "Roof", "levelType": "Roof", "elevation": null, "grossArea": null, "imposedLoadCategory": null}
+  ],
+  "grids": [
+    {"id": "GRID-1", "axis": "X", "gridLine": "1", "position": null},
+    {"id": "GRID-2", "axis": "X", "gridLine": "2", "position": null},
+    {"id": "GRID-3", "axis": "X", "gridLine": "3", "position": null},
+    {"id": "GRID-A", "axis": "Y", "gridLine": "A", "position": null},
+    {"id": "GRID-B", "axis": "Y", "gridLine": "B", "position": null},
+    {"id": "GRID-C", "axis": "Y", "gridLine": "C", "position": null}
+  ],
+  "structuralSystem": {
+    "id": "SYS-001",
+    "material": "Steel",
+    "lateralSystem": "BracedFrame",
+    "bracingType": null,
+    "storeyCount": 3,
+    "gridSpacingX": null,
+    "gridSpacingY": null,
+    "notes": "Braced bays on the perimeter. Representative bay: grid A-B, grid line 1. Concrete alternative not selected."
+  },
+  "basisOfDesign": {
+    "id": "BOD-001",
+    "analysisType": null,
+    "unitSystem": "SI",
+    "materialBasis": "NZS 3404 (VERIFY edition)",
+    "loadBasis": "AS/NZS 1170.0, 1170.1, 1170.2, 1170.3, 1170.5",
+    "serviceabilityLimits": null,
+    "adoptsProvision": ["CP-B1-VM1-STRUCT", "CP-1170-0-COMBO", "CP-1170-1-LOAD", "CP-1170-2-WIND", "CP-1170-3-SNOW", "CP-NZS1170-5-SEIS", "CP-NZS3404-MEMBER", "CP-NZS3404-CONN", "CP-SNZTS3404-DUR"],
+    "approvedBy": null
+  },
+  "materials": [
+    {"id": "MAT-STEEL-COL", "name": "Structural steel (columns and braces)", "grade": null, "E": null, "G": null, "fy": null, "fu": null, "density": null, "durabilityReference": "SNZ TS 3404:2018"},
+    {"id": "MAT-STEEL-BM", "name": "Structural steel (beams)", "grade": null, "E": null, "G": null, "fy": null, "fu": null, "density": null, "durabilityReference": "SNZ TS 3404:2018"},
+    {"id": "MAT-BOLT", "name": "High-strength bolts", "grade": null, "fu": null, "note": "Bolt grade drives Fv,Rd, Ft,Rd, Fb,Rd on Bolt (v0.1)"}
+  ],
+  "sections": [
+    {"id": "SEC-COL", "profileName": null, "type": "HollowSection (to select)", "area": null, "Iy": null, "Iz": null, "J": null, "Wel_y": null, "Wpl_y": null, "shearAreaY": null, "depth": null, "width": null},
+    {"id": "SEC-BM-PRI", "profileName": null, "type": "IShapeSection (to select)", "area": null, "Iy": null, "Iz": null, "J": null, "Wel_y": null, "Wpl_y": null, "shearAreaY": null, "depth": null, "width": null},
+    {"id": "SEC-BM-SEC", "profileName": null, "type": "IShapeSection (to select)", "area": null, "Iy": null, "Iz": null, "J": null, "Wel_y": null, "Wpl_y": null, "shearAreaY": null, "depth": null, "width": null},
+    {"id": "SEC-BR", "profileName": null, "type": "HollowSection (to select)", "area": null, "Iy": null, "Iz": null, "J": null, "Wel_y": null, "Wpl_y": null, "shearAreaY": null, "depth": null, "width": null}
+  ],
+  "actions": [
+    {"id": "ACT-G-FLOOR", "actionCategory": "Permanent", "description": "Floor self-weight and finishes", "magnitude": null, "unit": "Pa", "appliesTo": ["L2", "L3"], "sourceCode": "AS/NZS 1170.1", "note": "Applied as line loads on frame members until SurfaceElement is modelled (workflow §8)"},
+    {"id": "ACT-G-ROOF", "actionCategory": "Permanent", "description": "Roof self-weight", "magnitude": null, "unit": "Pa", "appliesTo": ["ROOF"], "sourceCode": "AS/NZS 1170.1"},
+    {"id": "ACT-G-CLAD", "actionCategory": "Permanent", "description": "Perimeter cladding", "magnitude": null, "unit": "N/m", "appliesTo": ["perimeter beams"], "sourceCode": "AS/NZS 1170.1"},
+    {"id": "ACT-Q-OFFICE", "actionCategory": "Variable", "description": "Imposed load, office floors", "magnitude": null, "unit": "Pa", "appliesTo": ["L2", "L3"], "sourceCode": "AS/NZS 1170.1"},
+    {"id": "ACT-Q-ROOF", "actionCategory": "Variable", "description": "Imposed load, roof", "magnitude": null, "unit": "Pa", "appliesTo": ["ROOF"], "sourceCode": "AS/NZS 1170.1"},
+    {"id": "ACT-S-ROOF", "actionCategory": "Snow", "description": "Snow load, roof (only if site requires)", "magnitude": null, "unit": "Pa", "appliesTo": ["ROOF"], "sourceCode": "AS/NZS 1170.3"},
+    {"id": "ACT-W-X", "actionCategory": "Wind", "description": "Wind, X direction", "magnitude": null, "unit": "Pa", "appliesTo": ["all levels"], "sourceCode": "AS/NZS 1170.2 (VERIFY edition)"},
+    {"id": "ACT-W-Y", "actionCategory": "Wind", "description": "Wind, Y direction", "magnitude": null, "unit": "Pa", "appliesTo": ["all levels"], "sourceCode": "AS/NZS 1170.2 (VERIFY edition)"},
+    {"id": "ACT-E-X", "actionCategory": "Seismic", "description": "Earthquake, X direction", "magnitude": null, "unit": "N", "appliesTo": ["all levels"], "sourceCode": "NZS 1170.5 (VERIFY edition)"},
+    {"id": "ACT-E-Y", "actionCategory": "Seismic", "description": "Earthquake, Y direction", "magnitude": null, "unit": "N", "appliesTo": ["all levels"], "sourceCode": "NZS 1170.5 (VERIFY edition)"}
+  ],
+  "loadCases": [
+    {"id": "LC-G", "hasAction": ["ACT-G-FLOOR", "ACT-G-ROOF", "ACT-G-CLAD"]},
+    {"id": "LC-Q", "hasAction": ["ACT-Q-OFFICE", "ACT-Q-ROOF"]},
+    {"id": "LC-S", "hasAction": ["ACT-S-ROOF"]},
+    {"id": "LC-WX", "hasAction": ["ACT-W-X"]},
+    {"id": "LC-WY", "hasAction": ["ACT-W-Y"]},
+    {"id": "LC-EX", "hasAction": ["ACT-E-X"]},
+    {"id": "LC-EY", "hasAction": ["ACT-E-Y"]}
+  ],
+  "loadCombinations": [
+    {"id": "LCB-ULS-1", "limitState": "ULS", "combines": [{"loadCase": "LC-G", "factor": null}, {"loadCase": "LC-Q", "factor": null}], "note": "Factors from AS/NZS 1170.0 (VERIFY)"},
+    {"id": "LCB-ULS-2", "limitState": "ULS", "combines": [{"loadCase": "LC-G", "factor": null}, {"loadCase": "LC-WX", "factor": null}], "note": "Wind combination (VERIFY)"},
+    {"id": "LCB-ULS-3", "limitState": "ULS", "combines": [{"loadCase": "LC-G", "factor": null}, {"loadCase": "LC-EX", "factor": null}], "note": "Seismic combination (VERIFY)"},
+    {"id": "LCB-SLS-1", "limitState": "SLS", "combines": [{"loadCase": "LC-G", "factor": null}, {"loadCase": "LC-Q", "factor": null}], "note": "Serviceability combination (VERIFY)"}
+  ],
+  "analysisModel": {
+    "id": "AM-001",
+    "analysisType": null,
+    "dimension": "3D",
+    "unitSystem": "SI",
+    "coordinateSystem": "Global X, Y, Z (Z up)",
+    "sourceSoftware": null,
+    "nodes": [
+      {"id": "N-A1-L1", "x": null, "y": null, "z": null, "dofRestraint": [true, true, true, true, true, true], "hasSupport": "SUP-A1", "mapsToConnection": "CN-A1-L1-BASE"},
+      {"id": "N-A1-L2", "x": null, "y": null, "z": null, "dofRestraint": [false, false, false, false, false, false], "mapsToConnection": "CN-A1-L2"},
+      {"id": "N-A1-L3", "x": null, "y": null, "z": null, "dofRestraint": [false, false, false, false, false, false], "mapsToConnection": "CN-A1-L3"},
+      {"id": "N-A1-ROOF", "x": null, "y": null, "z": null, "dofRestraint": [false, false, false, false, false, false], "mapsToConnection": "CN-A1-ROOF"},
+      {"id": "N-B1-L2", "x": null, "y": null, "z": null, "dofRestraint": [false, false, false, false, false, false], "mapsToConnection": "CN-BR-B1-L2"},
+      {"id": "N-B1-L3", "x": null, "y": null, "z": null, "dofRestraint": [false, false, false, false, false, false]},
+      {"id": "N-B1-ROOF", "x": null, "y": null, "z": null, "dofRestraint": [false, false, false, false, false, false]},
+      {"id": "N-A2-L2", "x": null, "y": null, "z": null, "dofRestraint": [false, false, false, false, false, false]}
+    ],
+    "supports": [
+      {"id": "SUP-A1", "supportType": "Fixed", "restraint": [true, true, true, true, true, true], "note": "Base fixity depends on the base connection design (CN-A1-L1-BASE)"}
+    ]
+  },
+  "members": {
+    "columns": [
+      {"id": "COL-A1-S1", "gridRef": ["GRID-A", "GRID-1"], "storey": "L1 to L2", "startNode": "N-A1-L1", "endNode": "N-A1-L2", "section": "SEC-COL", "material": "MAT-STEEL-COL", "startConnection": "CN-A1-L1-BASE", "endConnection": "CN-A1-L2", "length": null, "inclination": null, "storeyHeight": null, "designRatio": null, "checks": ["ULS-COL-A1-S1-BUCK"]},
+      {"id": "COL-A1-S2", "gridRef": ["GRID-A", "GRID-1"], "storey": "L2 to L3", "startNode": "N-A1-L2", "endNode": "N-A1-L3", "section": "SEC-COL", "material": "MAT-STEEL-COL", "startConnection": "CN-A1-L2", "endConnection": "CN-A1-L3", "length": null, "inclination": null, "storeyHeight": null, "designRatio": null, "isSpliced": true, "checks": []},
+      {"id": "COL-A1-S3", "gridRef": ["GRID-A", "GRID-1"], "storey": "L3 to ROOF", "startNode": "N-A1-L3", "endNode": "N-A1-ROOF", "section": "SEC-COL", "material": "MAT-STEEL-COL", "startConnection": "CN-A1-L3", "endConnection": "CN-A1-ROOF", "length": null, "inclination": null, "storeyHeight": null, "designRatio": null, "checks": []}
+    ],
+    "beams": [
+      {"id": "BM-PRI-A1-B1-L2", "role": "Primary", "startNode": "N-A1-L2", "endNode": "N-B1-L2", "section": "SEC-BM-PRI", "material": "MAT-STEEL-BM", "length": null, "unbracedLengthTop": null, "unbracedLengthBottom": null, "designRatio": null, "checks": ["ULS-BM-PRI-L2-BEND", "SLS-BM-PRI-L2-DEFL"]},
+      {"id": "BM-PRI-A1-B1-L3", "role": "Primary", "startNode": "N-A1-L3", "endNode": "N-B1-L3", "section": "SEC-BM-PRI", "material": "MAT-STEEL-BM", "length": null, "designRatio": null, "checks": []},
+      {"id": "BM-PRI-A1-B1-ROOF", "role": "Primary", "startNode": "N-A1-ROOF", "endNode": "N-B1-ROOF", "section": "SEC-BM-PRI", "material": "MAT-STEEL-BM", "length": null, "designRatio": null, "checks": []},
+      {"id": "BM-SEC-A1-A2-L2", "role": "Secondary", "startNode": "N-A1-L2", "endNode": "N-A2-L2", "section": "SEC-BM-SEC", "material": "MAT-STEEL-BM", "length": null, "designRatio": null, "checks": []}
+    ],
+    "braces": [
+      {"id": "BR-A1B1-S1", "storey": "L1 to L2", "startNode": "N-A1-L1", "endNode": "N-B1-L2", "section": "SEC-BR", "material": "MAT-STEEL-COL", "endCondition": "Pinned", "isTensionOnly": null, "slendernessRatio": null, "designRatio": null, "checks": ["ULS-BR-A1B1-S1-AXIAL"], "connections": ["CN-BR-B1-L2"]},
+      {"id": "BR-A1B1-S2", "storey": "L2 to L3", "startNode": "N-B1-L2", "endNode": "N-A1-L3", "section": "SEC-BR", "material": "MAT-STEEL-COL", "endCondition": "Pinned", "isTensionOnly": null, "slendernessRatio": null, "designRatio": null, "checks": [], "connections": ["CN-BR-B1-L2"]}
+    ]
+  },
+  "connections": [
+    {
+      "id": "CN-A1-L1-BASE",
+      "classes": ["ColumnBaseConnection"],
+      "fastening": ["BoltedConnection", "WeldedConnection"],
+      "connects": ["COL-A1-S1"],
+      "connectsNote": "Needs at least 2 PhysicalElements. Foundation is not yet a class in v0.1 (open item).",
+      "rigidityClass": null,
+      "momentCapacity": null,
+      "shearCapacity": null,
+      "initialStiffness": null,
+      "rotationCapacity": null,
+      "designCode": "NZS 3404 (VERIFY clause)",
+      "hasBoltGroup": ["BG-A1-L1-ANCH"],
+      "hasWeldGroup": ["WG-A1-L1-PLATE"],
+      "hasComponent": ["AR-A1-L1", "BP-A1-L1"],
+      "idealizedAs": null,
+      "checks": ["ULS-CN-A1-L1-BASE-MOM"]
+    },
+    {
+      "id": "CN-A1-L2",
+      "classes": ["ColumnSpliceConnection", "BeamToColumnConnection"],
+      "fastening": ["BoltedConnection"],
+      "connects": ["COL-A1-S1", "COL-A1-S2", "BM-PRI-A1-B1-L2"],
+      "connectsNote": "Splice and beam joint at the same node. v0.1 allows one endConnection per column end, so this is an open item (suggest 0..n).",
+      "rigidityClass": null,
+      "momentCapacity": null,
+      "shearCapacity": null,
+      "initialStiffness": null,
+      "rotationCapacity": null,
+      "designCode": "NZS 3404 (VERIFY clause)",
+      "hasBoltGroup": ["BG-A1-L2-SPL", "BG-A1-L2-BM"],
+      "hasComponent": ["CP-A1-L2-SPL"],
+      "idealizedAs": null,
+      "checks": ["ULS-CN-A1-L2-MOM"]
+    },
+    {
+      "id": "CN-A1-L3",
+      "classes": ["ColumnSpliceConnection", "BeamToColumnConnection"],
+      "fastening": ["BoltedConnection"],
+      "connects": ["COL-A1-S2", "COL-A1-S3", "BM-PRI-A1-B1-L3"],
+      "rigidityClass": null,
+      "momentCapacity": null,
+      "shearCapacity": null,
+      "initialStiffness": null,
+      "designCode": "NZS 3404 (VERIFY clause)",
+      "hasBoltGroup": ["BG-A1-L3-SPL", "BG-A1-L3-BM"],
+      "hasComponent": ["CP-A1-L3-SPL"],
+      "idealizedAs": null,
+      "checks": []
+    },
+    {
+      "id": "CN-A1-ROOF",
+      "classes": ["BeamToColumnConnection"],
+      "fastening": ["BoltedConnection"],
+      "connects": ["COL-A1-S3", "BM-PRI-A1-B1-ROOF"],
+      "rigidityClass": null,
+      "momentCapacity": null,
+      "shearCapacity": null,
+      "initialStiffness": null,
+      "designCode": "NZS 3404 (VERIFY clause)",
+      "hasBoltGroup": ["BG-A1-ROOF-BM"],
+      "hasComponent": [],
+      "idealizedAs": null,
+      "checks": []
+    },
+    {
+      "id": "CN-BR-B1-L2",
+      "classes": ["BraceConnection"],
+      "fastening": ["BoltedConnection"],
+      "connects": ["BR-A1B1-S1", "BR-A1B1-S2", "BM-PRI-A1-B1-L2"],
+      "rigidityClass": null,
+      "momentCapacity": null,
+      "shearCapacity": null,
+      "initialStiffness": null,
+      "designCode": "NZS 3404 (VERIFY clause)",
+      "hasBoltGroup": ["BG-B1-L2-GUSS"],
+      "hasComponent": ["CP-B1-L2-GUSS"],
+      "idealizedAs": null,
+      "checks": ["ULS-CN-BR-B1-L2-GUSS"]
+    }
+  ],
+  "connectionComponents": [
+    {"id": "AR-A1-L1", "class": "AnchorRod", "numberOfRods": null, "diameter": null, "grade": null},
+    {"id": "BP-A1-L1", "class": "ConnectionPlate", "role": "Base plate", "thickness": null, "width": null, "length": null},
+    {"id": "BG-A1-L1-ANCH", "class": "BoltGroup", "boltGrade": null, "boltDiameter": null, "numberOfBolts": null, "pattern": null, "isPreloaded": null, "shearPlanes": null},
+    {"id": "WG-A1-L1-PLATE", "class": "WeldGroup", "weldType": null, "throatSize": null, "totalLength": null, "weldProcess": null},
+    {"id": "BG-A1-L2-SPL", "class": "BoltGroup", "boltGrade": null, "boltDiameter": null, "numberOfBolts": null, "pattern": null, "isPreloaded": null, "shearPlanes": null},
+    {"id": "BG-A1-L2-BM", "class": "BoltGroup", "boltGrade": null, "boltDiameter": null, "numberOfBolts": null, "pattern": null, "isPreloaded": null, "shearPlanes": null},
+    {"id": "CP-A1-L2-SPL", "class": "ConnectionPlate", "role": "Splice plate", "thickness": null, "width": null, "length": null},
+    {"id": "BG-A1-L3-SPL", "class": "BoltGroup", "boltGrade": null, "boltDiameter": null, "numberOfBolts": null, "pattern": null, "isPreloaded": null, "shearPlanes": null},
+    {"id": "BG-A1-L3-BM", "class": "BoltGroup", "boltGrade": null, "boltDiameter": null, "numberOfBolts": null, "pattern": null, "isPreloaded": null, "shearPlanes": null},
+    {"id": "CP-A1-L3-SPL", "class": "ConnectionPlate", "role": "Splice plate", "thickness": null, "width": null, "length": null},
+    {"id": "BG-A1-ROOF-BM", "class": "BoltGroup", "boltGrade": null, "boltDiameter": null, "numberOfBolts": null, "pattern": null, "isPreloaded": null, "shearPlanes": null},
+    {"id": "BG-B1-L2-GUSS", "class": "BoltGroup", "boltGrade": null, "boltDiameter": null, "numberOfBolts": null, "pattern": null, "isPreloaded": null, "shearPlanes": null},
+    {"id": "CP-B1-L2-GUSS", "class": "ConnectionPlate", "role": "Gusset plate", "thickness": null, "width": null, "length": null}
+  ],
+  "boltedConnectionDetails": [
+    {"id": "BOLT-DETAIL-GENERIC", "appliesTo": ["BG-A1-L1-ANCH", "BG-A1-L2-SPL", "BG-A1-L2-BM", "BG-A1-L3-SPL", "BG-A1-L3-BM", "BG-A1-ROOF-BM", "BG-B1-L2-GUSS"], "isSlipResistant": null, "slipFactor": null, "shearCapacityPerBolt": null, "tensionCapacityPerBolt": null, "bearingCapacityPerBolt": null, "note": "Per-bolt capacities go on Bolt (v0.1) once bolt size and grade are chosen."}
+  ],
+  "analysisResults": [
+    {"id": "AR-LCB-ULS-1", "forCase": "LCB-ULS-1", "maxMoment": null, "maxShear": null, "maxAxial": null, "maxDisplacement": null, "maxDrift": null, "softwareRun": null, "runDate": null}
+  ],
+  "codeProvisions": [
+    {"id": "CP-B1-VM1-STRUCT", "partOf": "B1/VM1 second edition", "clauseReference": "B1 Structure, verification method route", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": null, "note": "VERIFY"},
+    {"id": "CP-1170-0-COMBO", "partOf": "AS/NZS 1170.0", "clauseReference": "Combinations and factors", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": "-", "note": "VERIFY"},
+    {"id": "CP-1170-1-LOAD", "partOf": "AS/NZS 1170.1", "clauseReference": "Permanent and imposed actions", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": "Pa", "note": "VERIFY"},
+    {"id": "CP-1170-2-WIND", "partOf": "AS/NZS 1170.2", "clauseReference": "Wind actions", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": "Pa", "note": "VERIFY edition (open item 1 in NZ profile)"},
+    {"id": "CP-1170-3-SNOW", "partOf": "AS/NZS 1170.3", "clauseReference": "Snow and ice actions", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": "Pa", "note": "Only if site requires"},
+    {"id": "CP-NZS1170-5-SEIS", "partOf": "NZS 1170.5:2004", "clauseReference": "Earthquake actions", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": "-", "note": "VERIFY parameter names and table values (open item 4)"},
+    {"id": "CP-NZS3404-MEMBER", "partOf": "NZS 3404 (VERIFY edition)", "clauseReference": "Member capacity (compression, bending, buckling)", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": "-", "note": "VERIFY edition and clause (open item 2)"},
+    {"id": "CP-NZS3404-CONN", "partOf": "NZS 3404 (VERIFY edition)", "clauseReference": "Connection capacity and classification", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": "-", "note": "Connection rigidity limits left blank until verified (NZ profile §4 item 4)"},
+    {"id": "CP-SNZTS3404-DUR", "partOf": "SNZ TS 3404:2018", "clauseReference": "Durability and corrosion protection of steelwork", "normativeStatus": "Mandatory", "parameterName": null, "parameterValue": null, "unit": null, "note": "Linked to B2"}
+  ],
+  "checks": [
+    {"id": "ULS-COL-A1-S1-BUCK", "class": "ULSCheck", "checkType": "Member compression with buckling", "subject": "COL-A1-S1", "governingProvision": "CP-NZS3404-MEMBER", "forCase": "LCB-ULS-1", "demandValue": null, "capacityValue": null, "unit": "N", "utilization": null, "result": null},
+    {"id": "ULS-BM-PRI-L2-BEND", "class": "ULSCheck", "checkType": "Bending and lateral-torsional buckling", "subject": "BM-PRI-A1-B1-L2", "governingProvision": "CP-NZS3404-MEMBER", "forCase": "LCB-ULS-1", "demandValue": null, "capacityValue": null, "unit": "N·m", "utilization": null, "result": null},
+    {"id": "SLS-BM-PRI-L2-DEFL", "class": "SLSCheck", "checkType": "Deflection", "subject": "BM-PRI-A1-B1-L2", "governingProvision": "CP-B1-VM1-STRUCT", "forCase": "LCB-SLS-1", "demandValue": null, "limitValue": null, "unit": "m", "result": null},
+    {"id": "ULS-BR-A1B1-S1-AXIAL", "class": "ULSCheck", "checkType": "Brace axial (tension or compression)", "subject": "BR-A1B1-S1", "governingProvision": "CP-NZS3404-MEMBER", "forCase": "LCB-ULS-2", "demandValue": null, "capacityValue": null, "unit": "N", "utilization": null, "result": null},
+    {"id": "ULS-CN-A1-L1-BASE-MOM", "class": "ULSCheck", "checkType": "Base connection moment and shear", "subject": "CN-A1-L1-BASE", "governingProvision": "CP-NZS3404-CONN", "forCase": "LCB-ULS-2", "demandValue": null, "capacityValue": null, "unit": "N·m", "utilization": null, "result": null},
+    {"id": "ULS-CN-A1-L2-MOM", "class": "ULSCheck", "checkType": "Splice and beam connection moment", "subject": "CN-A1-L2", "governingProvision": "CP-NZS3404-CONN", "forCase": "LCB-ULS-1", "demandValue": null, "capacityValue": null, "unit": "N·m", "utilization": null, "result": null},
+    {"id": "ULS-CN-BR-B1-L2-GUSS", "class": "ULSCheck", "checkType": "Gusset connection capacity", "subject": "CN-BR-B1-L2", "governingProvision": "CP-NZS3404-CONN", "forCase": "LCB-ULS-2", "demandValue": null, "capacityValue": null, "unit": "N", "utilization": null, "result": null}
+  ],
+  "complianceRecords": [
+    {"id": "CR-001", "meets": "CP-B1-VM1-STRUCT", "subject": "COL-A1-S1", "status": "NotAssessed", "method": "Calculation", "evidence": []},
+    {"id": "CR-002", "meets": "CP-NZS3404-MEMBER", "subject": "BM-PRI-A1-B1-L2", "status": "NotAssessed", "method": "Calculation", "evidence": []},
+    {"id": "CR-003", "meets": "CP-NZS3404-CONN", "subject": "CN-A1-L2", "status": "NotAssessed", "method": "Calculation", "evidence": []},
+    {"id": "CR-004", "meets": "CP-SNZTS3404-DUR", "subject": "COL-A1-S1", "status": "NotAssessed", "method": "Prescriptive", "evidence": []}
+  ],
+  "workflow": {
+    "stages": [
+      {"id": "S01", "stageType": "Brief and requirements", "status": "NotStarted", "precedes": "S02", "gateExit": "G1"},
+      {"id": "S02", "stageType": "Basis of design", "status": "NotStarted", "precedes": "S03", "gateExit": "G2"},
+      {"id": "S03", "stageType": "Concept", "status": "NotStarted", "precedes": "S04", "gateExit": "G3"},
+      {"id": "S04", "stageType": "Actions and load cases", "status": "NotStarted", "precedes": "S05", "gateExit": "G4"},
+      {"id": "S05", "stageType": "Analysis model", "status": "NotStarted", "precedes": "S06", "gateExit": "G5"},
+      {"id": "S06", "stageType": "Analysis run", "status": "NotStarted", "precedes": "S07", "gateExit": "G6"},
+      {"id": "S07", "stageType": "Member design checks", "status": "NotStarted", "precedes": "S08", "gateExit": "G7"},
+      {"id": "S08", "stageType": "Connection design", "status": "NotStarted", "precedes": "S09", "gateExit": "G8"},
+      {"id": "S09", "stageType": "Design freeze", "status": "NotStarted", "precedes": "S10", "gateExit": "G9"},
+      {"id": "S10", "stageType": "Detailing and model export", "status": "NotStarted", "precedes": "S11", "gateExit": "G10"},
+      {"id": "S11", "stageType": "Drawings and schedules", "status": "NotStarted", "precedes": "S12", "gateExit": "G11"},
+      {"id": "S12", "stageType": "Issue", "status": "NotStarted", "precedes": null, "gateExit": "G12"}
+    ],
+    "gates": [
+      {"id": "G1", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G2", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G3", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null, "selects": null},
+      {"id": "G4", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G5", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G6", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G7", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G8", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G9", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G10", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G11", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null},
+      {"id": "G12", "isGate": true, "gateStatus": null, "decision": null, "decidedBy": null, "decisionDate": null}
+    ],
+    "issue": {"id": "ISS-001", "issueStatus": "Draft", "issueDate": null, "issuedTo": [], "includes": []}
+  },
+  "openItems": [
+    "Column end connections are 0..1 in v0.1, but the joint at L2 and L3 has a splice and a beam connection on the same node. Suggest 0..n.",
+    "Foundation is not a class, so ColumnBaseConnection cannot meet the connects 2..n rule yet.",
+    "Representative members only. Other grid bays, levels, and braced bays repeat the same pattern and need full instantiation.",
+    "NZ edition items marked VERIFY (wind, steel, concrete, NZS 1170.5 parameters) are unconfirmed.",
+    "All numeric values are null. Run the validation rules after values are supplied."
+  ],
+  "validationRules": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "CC1", "CC2", "CC3", "CC4", "CC5", "CC6", "CC7", "CC8", "CC9", "CC10"],
+  "validationNote": "With all values null, rules that need values report NotAssessed rather than Pass or Fail. Structural checks (C1, C2, C11, C12, C13, W1, CC1) can be run now."
+}
